@@ -205,6 +205,50 @@ section{padding:104px 0}
 .total-row span{color:#E8C078;font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.07em}
 .hint{font-size:13.5px;color:#EDE0C8;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-md);padding:12px 14px;margin:14px 0;line-height:1.55}
 
+/* ---------- Delivery ---------- */
+.delivery-box{margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);padding:18px}
+.d-origin{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:var(--muted);margin:0 0 16px;line-height:1.55}
+.d-origin svg{flex:0 0 18px;color:var(--gold);margin-top:2px}
+.d-origin b{color:var(--ink)}
+.d-label{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px}
+.delivery-row{display:flex;gap:8px;flex-wrap:wrap}
+.delivery-row input{flex:1 1 250px;width:100%;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink);border-radius:var(--r-md);padding:13px 14px;font-size:16px;font-family:inherit;min-height:52px}
+.delivery-row input::placeholder{color:var(--faint)}
+.delivery-row .btn{flex:0 0 auto}
+.d-geo{display:inline-flex;align-items:center;gap:8px;background:transparent;border:none;color:var(--gold);font-weight:700;font-size:14px;padding:10px 2px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.d-geo:hover{color:var(--ink)}
+.d-geo svg{flex:0 0 16px}
+.d-status{font-size:14px;margin:10px 0 0;min-height:0;line-height:1.55}
+.d-status.err{color:#B3261E;font-weight:600}
+@media (prefers-color-scheme: dark){.d-status.err{color:#F2A49E}}
+.d-status:empty{display:none}
+.delivery-result{margin-top:14px;background:var(--surface);border:1px solid var(--gold);border-radius:var(--r-md);padding:16px 18px}
+.delivery-result[hidden]{display:none}
+.dr-addr{font-size:14px;color:var(--muted);margin:0 0 10px;line-height:1.5}
+.dr-addr b{color:var(--ink)}
+.dr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dr-item span{display:block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-bottom:3px}
+.dr-item b{font-size:19px;letter-spacing:-.02em;line-height:1.15;display:block}
+.dr-item small{font-size:12px;color:var(--muted);display:block;margin-top:2px}
+.dr-remove{margin-top:12px;background:none;border:none;color:var(--muted);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:6px 0;min-height:32px}
+.dr-remove:hover{color:var(--ink)}
+.d-bands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.d-band{border:1px dashed var(--line-strong);border-radius:10px;padding:9px 10px;text-align:center}
+.d-band span{display:block;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.d-band b{font-size:15px;letter-spacing:-.01em}
+.d-band.active{border:1px solid var(--gold);background:var(--accent-soft)}
+.d-note{font-size:13px;color:var(--muted);margin:14px 0 0;line-height:1.6}
+.d-note b{color:var(--ink)}
+.delivery-info{margin-top:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:var(--r-md);padding:13px 15px;font-size:13.5px;line-height:1.6;color:#EDE0C8}
+.delivery-info[hidden]{display:none}
+.delivery-info b{color:#fff}
+.delivery-info .di-note{display:block;margin-top:6px;font-size:12.5px;color:var(--cocoa-muted)}
+@media(max-width:600px){
+  .dr-grid{grid-template-columns:1fr 1fr}
+  .d-bands{grid-template-columns:1fr 1fr}
+  .delivery-row .btn{flex:1 1 100%}
+}
+
 /* ---------- Presets ---------- */
 .presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .preset{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);background:var(--surface);text-align:left;padding:0;color:var(--ink);transition:transform .3s var(--ease),border-color .3s}
@@ -431,12 +475,41 @@ footer a{display:inline-block;padding:4px 0}
           <button class="chip" data-occ="Corporativo / Evento" type="button">Corporativo</button>
         </div>
       </div>
+
+      <b style="font-size:16px;letter-spacing:-.01em;display:block;margin-top:26px">4 · Entrega — calcule a distância e o valor</b>
+      <div class="delivery-box">
+        <p class="d-origin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>As entregas saem do nosso atelier em <b>Travessa do Castro 08, 1350-070 Lisboa</b>. Escreva a sua morada de entrega e calculamos a distância, o tempo e o valor estimado da entrega.</span></p>
+        <label class="d-label" for="addrInput">Morada de entrega</label>
+        <div class="delivery-row">
+          <input id="addrInput" type="text" placeholder="Rua, número, código-postal e cidade — ex.: Rua Augusta 120, 1100-053 Lisboa" autocomplete="street-address"/>
+          <button class="btn btn-accent" id="calcDeliveryBtn" type="button">Calcular entrega</button>
+        </div>
+        <button class="d-geo" id="geoBtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>ou usar a minha localização atual</button>
+        <p class="d-status" id="deliveryStatus" role="status"></p>
+        <div class="delivery-result" id="deliveryResult" hidden>
+          <p class="dr-addr">Entrega para: <b id="drAddr"></b></p>
+          <div class="dr-grid">
+            <div class="dr-item"><span>Distância</span><b id="drDist"></b><small>desde o atelier</small></div>
+            <div class="dr-item"><span>Tempo estimado</span><b id="drTime"></b><small>de viagem</small></div>
+            <div class="dr-item"><span>Entrega estimada</span><b id="drFee"></b><small id="drBand"></small></div>
+          </div>
+          <button class="dr-remove" id="drRemove" type="button">Remover estimativa de entrega</button>
+        </div>
+        <div class="d-bands" id="feeBands" aria-label="Faixas de preço de entrega por distância">
+          <div class="d-band" data-band="0"><span>Até 5 km</span><b>€3,90</b></div>
+          <div class="d-band" data-band="1"><span>5–15 km</span><b>€5,90</b></div>
+          <div class="d-band" data-band="2"><span>15–30 km</span><b>€9,90</b></div>
+          <div class="d-band" data-band="3"><span>Mais de 30 km</span><b>€14,90</b></div>
+        </div>
+        <p class="d-note"><b>Nota:</b> a distância, o tempo e o valor apresentados são <b>estimativas</b> calculadas a partir da morada indicada. O valor final da entrega é sempre confirmado pela A² Truffles consigo no WhatsApp.</p>
+      </div>
     </div>
 
     <aside class="builder-side">
       <h3>Resumo do pedido</h3>
       <p style="color:var(--cocoa-muted);font-size:14px;margin:0;line-height:1.6">Confirme tudo e finalize connosco no WhatsApp. O pagamento e a entrega são combinados na conversa.</p>
       <div id="summaryLines" style="margin-top:14px"></div>
+      <div class="delivery-info" id="deliveryInfo" hidden></div>
       <div class="total-row"><span>Total estimado</span><b id="totalPrice">€0,00</b></div>
       <div class="hint" id="statusHint">Escolha os sabores para encher a sua caixa.</div>
 
@@ -548,8 +621,7 @@ var FLAVOURS = [
 var EXTRAS = [
   {id:"presente", name:"Embalagem presente premium", desc:"Caixa rígida com laço e papel de seda", price:3.00},
   {id:"cartao", name:"Cartão com mensagem", desc:"A sua mensagem escrita à mão", price:2.00},
-  {id:"laco", name:"Laço de cetim dourado", desc:"Acabamento especial para oferta", price:1.50},
-  {id:"entrega", name:"Entrega local", desc:"Valor confirmado por zona no WhatsApp", price:4.90}
+  {id:"laco", name:"Laço de cetim dourado", desc:"Acabamento especial para oferta", price:1.50}
 ];
 var PRESETS = {
   classica:{size:12, mix:{belga:3, avela:3, cafe:3, caramelo:3}},
@@ -560,12 +632,44 @@ var state = { size:9, counts:{}, extras:{}, occasion:"Para mim", filter:"all" };
 FLAVOURS.forEach(function(f){ state.counts[f.id]=0; });
 EXTRAS.forEach(function(e){ state.extras[e.id]=false; });
 
+/* ---------- Entrega: origem e faixas ---------- */
+var ORIGIN = { lat:38.70567, lon:-9.16931, label:"Travessa do Castro 08, 1350-070 Lisboa" };
+var FEE_BANDS = [
+  { max:5,        fee:3.90,  label:"até 5 km",       speed:20 },
+  { max:15,       fee:5.90,  label:"5–15 km",        speed:30 },
+  { max:30,       fee:9.90,  label:"15–30 km",       speed:45 },
+  { max:Infinity, fee:14.90, label:"mais de 30 km",  speed:60 }
+];
+state.delivery = null; /* { label, roadKm, minutes, fee, bandIdx } */
+
+function haversineKm(lat1, lon1, lat2, lon2){
+  var R=6371, dLat=(lat2-lat1)*Math.PI/180, dLon=(lon2-lon1)*Math.PI/180;
+  var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)*Math.sin(dLon/2);
+  return 2*R*Math.asin(Math.sqrt(a));
+}
+function fmtKm(km){ return km.toFixed(1).replace(".", ","); }
+function fmtTime(min){
+  if(min<60) return "± " + min + " min";
+  var h=Math.floor(min/60), m=min%60;
+  return "± " + h + " h" + (m>0 ? " " + (m<10?"0":"") + m : "");
+}
+function computeEstimate(lat, lon){
+  var straight = haversineKm(ORIGIN.lat, ORIGIN.lon, lat, lon);
+  var roadKm = Math.max(0.5, straight * 1.3); /* fator médio de estrada sobre a linha reta */
+  var bandIdx = 0;
+  for(var i=0;i<FEE_BANDS.length;i++){ if(roadKm <= FEE_BANDS[i].max){ bandIdx=i; break; } bandIdx=i; }
+  var band = FEE_BANDS[bandIdx];
+  var minutes = Math.max(15, Math.round((roadKm / band.speed * 60) / 5) * 5);
+  return { roadKm:roadKm, minutes:minutes, fee:band.fee, bandIdx:bandIdx, bandLabel:band.label };
+}
+
 function eur(v){ return "€" + v.toFixed(2).replace(".", ","); }
 function totalCount(){ return FLAVOURS.reduce(function(s,f){return s+state.counts[f.id];},0); }
 function sizeObj(){ return SIZES.find(function(s){return s.n===state.size;}); }
 function boxQty(){ return parseInt(document.getElementById("boxQty").value,10)||1; }
 function extrasTotal(){ return EXTRAS.reduce(function(s,e){return s+(state.extras[e.id]?e.price:0);},0); }
-function grandTotal(){ return (sizeObj().price * boxQty()) + extrasTotal(); }
+function deliveryFee(){ return state.delivery ? state.delivery.fee : 0; }
+function grandTotal(){ return (sizeObj().price * boxQty()) + extrasTotal() + deliveryFee(); }
 
 function renderSizes(){
   var el=document.getElementById("sizeGrid"); el.innerHTML="";
@@ -636,8 +740,28 @@ function renderSummary(){
   EXTRAS.filter(function(e){return state.extras[e.id];}).forEach(function(e){
     html+="<div class='summary-line'><span>"+e.name+"</span><b>"+eur(e.price)+"</b></div>";
   });
+  if(state.delivery){
+    html+="<div class='summary-line'><span>Entrega estimada (≈ "+fmtKm(state.delivery.roadKm)+" km)</span><b>"+eur(state.delivery.fee)+"</b></div>";
+  }
   html+="<div class='summary-line'><span>Ocasião</span><b>"+state.occasion+"</b></div>";
   el.innerHTML=html;
+  var di=document.getElementById("deliveryInfo");
+  di.innerHTML="";
+  if(state.delivery){
+    di.hidden=false;
+    var db1=document.createElement("b"); db1.textContent="Entrega estimada"; di.appendChild(db1);
+    di.appendChild(document.createTextNode(" para "+state.delivery.label));
+    di.appendChild(document.createElement("br"));
+    di.appendChild(document.createTextNode("Distância: "));
+    var db2=document.createElement("b"); db2.textContent="≈ "+fmtKm(state.delivery.roadKm)+" km"; di.appendChild(db2);
+    di.appendChild(document.createTextNode(" · Tempo: "));
+    var db3=document.createElement("b"); db3.textContent=fmtTime(state.delivery.minutes); di.appendChild(db3);
+    di.appendChild(document.createTextNode(" · Taxa: "));
+    var db4=document.createElement("b"); db4.textContent=eur(state.delivery.fee); di.appendChild(db4);
+    var dnote=document.createElement("span"); dnote.className="di-note";
+    dnote.textContent="Estimativa a partir de "+ORIGIN.label+". O valor final da entrega é confirmado pela A² no WhatsApp.";
+    di.appendChild(dnote);
+  } else { di.hidden=true; }
   document.getElementById("totalPrice").textContent=eur(grandTotal());
   document.getElementById("barTotal").textContent=eur(grandTotal());
   var missing=state.size-totalCount();
@@ -673,8 +797,22 @@ function orderMessage(){
   if(totalCount()===0) L.push("• (a escolher convosco)");
   var ex=EXTRAS.filter(function(e){return state.extras[e.id];});
   if(ex.length){ L.push(""); L.push("EXTRAS:"); ex.forEach(function(e){ L.push("• "+e.name+" ("+eur(e.price)+")"); }); }
+  var addrTyped=document.getElementById("addrInput").value.trim();
+  if(state.delivery){
+    L.push("");
+    L.push("ENTREGA:");
+    L.push("Morada: "+state.delivery.label);
+    L.push("Origem: "+ORIGIN.label+" (atelier A² Truffles)");
+    L.push("Distância estimada: ≈ "+fmtKm(state.delivery.roadKm)+" km");
+    L.push("Tempo estimado de entrega: "+fmtTime(state.delivery.minutes));
+    L.push("Taxa de entrega estimada: "+eur(state.delivery.fee)+" (faixa "+state.delivery.bandLabel+") — valor final a confirmar convosco");
+  } else if(addrTyped){
+    L.push("");
+    L.push("ENTREGA:");
+    L.push("Morada: "+addrTyped+" (estimativa de entrega a calcular convosco)");
+  }
   L.push("");
-  L.push("Total estimado: "+eur(grandTotal()));
+  L.push("Total estimado: "+eur(grandTotal())+(state.delivery?" (inclui entrega estimada)":""));
   if(name) L.push("Nome: "+name);
   if(date){ var parts=date.split("-"); L.push("Data pretendida: "+parts[2]+"/"+parts[1]+"/"+parts[0]); }
   if(card) L.push("Mensagem no cartão: \""+card+"\"");
@@ -747,7 +885,96 @@ if("IntersectionObserver" in window){
 var resizeTimer;
 window.addEventListener("resize", function(){ clearTimeout(resizeTimer); resizeTimer=setTimeout(renderSlots, 150); });
 
-renderExtras(); renderCards(); renderAll();
+/* ---------- Entrega: cálculo, geocodificação e localização ---------- */
+var addrInput=document.getElementById("addrInput");
+var deliveryStatus=document.getElementById("deliveryStatus");
+var deliveryResult=document.getElementById("deliveryResult");
+var calcBtn=document.getElementById("calcDeliveryBtn");
+
+function setDeliveryStatus(msg, isErr){
+  deliveryStatus.textContent=msg||"";
+  deliveryStatus.className="d-status"+(isErr?" err":"");
+}
+function renderDelivery(){
+  document.querySelectorAll("#feeBands .d-band").forEach(function(b){
+    b.classList.toggle("active", !!state.delivery && parseInt(b.getAttribute("data-band"),10)===state.delivery.bandIdx);
+  });
+  if(!state.delivery){ deliveryResult.hidden=true; return; }
+  deliveryResult.hidden=false;
+  document.getElementById("drAddr").textContent=state.delivery.label;
+  document.getElementById("drDist").textContent="≈ "+fmtKm(state.delivery.roadKm)+" km";
+  document.getElementById("drTime").textContent=fmtTime(state.delivery.minutes);
+  document.getElementById("drFee").textContent=eur(state.delivery.fee);
+  document.getElementById("drBand").textContent="faixa "+state.delivery.bandLabel;
+}
+function setDelivery(label, lat, lon){
+  var est=computeEstimate(lat, lon);
+  state.delivery={ label:label, roadKm:est.roadKm, minutes:est.minutes, fee:est.fee, bandIdx:est.bandIdx, bandLabel:est.bandLabel };
+  setDeliveryStatus("");
+  renderDelivery(); renderSummary();
+  showToast("Estimativa de entrega calculada: "+eur(est.fee));
+}
+function clearDelivery(){
+  state.delivery=null;
+  setDeliveryStatus("");
+  renderDelivery(); renderSummary();
+}
+document.getElementById("drRemove").onclick=clearDelivery;
+
+function geocodeFailure(){
+  setDeliveryStatus("Não encontrámos essa morada. Verifique a rua, o número e o código-postal — ou finalize o pedido e confirmamos a entrega consigo no WhatsApp.", true);
+  calcBtn.disabled=false; calcBtn.textContent="Calcular entrega";
+}
+function lookupAddress(query){
+  var tries=[];
+  if(!/portugal/i.test(query)) tries.push(query+", Portugal");
+  tries.push(query);
+  var i=0;
+  function next(){
+    if(i>=tries.length){ geocodeFailure(); return; }
+    var q=tries[i++];
+    fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&addressdetails=1&q="+encodeURIComponent(q))
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        if(data && data.length){
+          var hit=data[0];
+          var label=hit.display_name||query;
+          calcBtn.disabled=false; calcBtn.textContent="Calcular entrega";
+          setDelivery(label, parseFloat(hit.lat), parseFloat(hit.lon));
+        } else next();
+      })
+      .catch(function(){ next(); });
+  }
+  next();
+}
+calcBtn.onclick=function(){
+  var q=addrInput.value.trim();
+  if(!q){ setDeliveryStatus("Escreva a morada de entrega (rua, número, código-postal e cidade) para calcularmos a estimativa.", true); addrInput.focus(); return; }
+  calcBtn.disabled=true; calcBtn.textContent="A calcular…";
+  setDeliveryStatus("A localizar a morada…");
+  lookupAddress(q);
+};
+addrInput.addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); calcBtn.click(); } });
+
+document.getElementById("geoBtn").onclick=function(){
+  if(!("geolocation" in navigator)){ setDeliveryStatus("Este navegador não suporta localização. Escreva a morada de entrega acima.", true); return; }
+  setDeliveryStatus("A obter a sua localização…");
+  navigator.geolocation.getCurrentPosition(function(pos){
+    var lat=pos.coords.latitude, lon=pos.coords.longitude;
+    fetch("https://nominatim.openstreetmap.org/reverse?format=json&lat="+lat+"&lon="+lon)
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        var label=(data && data.display_name) ? data.display_name : "Localização atual partilhada pelo navegador";
+        if(data && data.display_name) addrInput.value=data.display_name;
+        setDelivery(label, lat, lon);
+      })
+      .catch(function(){ setDelivery("Localização atual partilhada pelo navegador", lat, lon); });
+  }, function(){
+    setDeliveryStatus("Não foi possível obter a sua localização. Escreva a morada de entrega acima.", true);
+  }, { timeout:10000, maximumAge:60000 });
+};
+
+renderExtras(); renderCards(); renderAll(); renderDelivery();
 </script>
 </body>
 </html>
