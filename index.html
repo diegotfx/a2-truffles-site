@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="assets/logo.jpg"/>
+<title>A² Truffles — Monte a sua caixa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAFA; --bg-soft:#F4F0EA; --surface:#FFFFFF;
+  --ink:#241A12; --muted:#71635A; --faint:#9A8B7E;
+  --line:rgba(36,26,18,.10); --line-strong:rgba(36,26,18,.18);
+  --accent:#4A2A18; --accent-hover:#38200F; --accent-soft:#F1E7DA;
+  --gold:#A5854F; --cocoa:#221209; --cocoa-ink:#F5EBDC; --cocoa-muted:#C9B394;
+  --green:#1E9E50; --green-hover:#178A43;
+  --r-lg:16px; --r-md:12px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#100C09; --bg-soft:#17100A; --surface:#1B130C;
+    --ink:#F6EDDF; --muted:#B7A48E; --faint:#8A7663;
+    --line:rgba(246,237,223,.12); --line-strong:rgba(246,237,223,.22);
+    --accent:#C98F4E; --accent-hover:#DDA45E; --accent-soft:#2A1D10;
+    --gold:#C2A068; --cocoa:#170D06;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.05;font-weight:800;margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+section{padding:104px 0}
+::selection{background:var(--accent-soft)}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;border-radius:var(--r-md);padding:14px 24px;font-weight:700;font-size:15px;text-decoration:none;min-height:52px;transition:transform .25s var(--ease),background .25s,border-color .25s}
+.btn-accent{background:var(--accent);color:#FFF6E8}
+.btn-accent:hover{background:var(--accent-hover);transform:translateY(-1px)}
+@media (prefers-color-scheme: dark){.btn-accent{color:#221305}}
+.btn-ghost{background:transparent;border-color:var(--line-strong);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink);transform:translateY(-1px)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:var(--green-hover);transform:translateY(-1px)}
+.btn-light{background:#FFF6E8;color:#2A1808}
+.btn-light:hover{background:#fff;transform:translateY(-1px)}
+
+/* ---------- Navbar ---------- */
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);background:color-mix(in srgb, var(--bg) 78%, transparent);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--line);background:#FFF8EC;flex-shrink:0}
+.logo b{font-size:16px;letter-spacing:.02em;display:block;line-height:1.15}
+.logo span{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.nav{display:flex;gap:4px;align-items:center}
+.nav a{text-decoration:none;font-weight:600;font-size:14px;color:var(--muted);padding:10px 13px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center;transition:color .2s,background .2s}
+.nav a:hover{color:var(--ink);background:var(--bg-soft)}
+.nav a.btn{color:#FFF6E8;margin-left:10px;padding:11px 20px;min-height:44px}
+@media (prefers-color-scheme: dark){.nav a.btn{color:#221305}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:88px 0 96px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(560px 380px at 88% 8%, rgba(165,133,79,.14), transparent 65%),
+  radial-gradient(700px 480px at -8% 90%, rgba(74,42,24,.08), transparent 60%);
+  pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.hero-logo{width:92px;height:92px;border-radius:50%;object-fit:cover;border:1px solid var(--line);background:#FFF8EC;margin-bottom:26px}
+.hero h1{font-size:clamp(42px,5.4vw,66px);margin:0 0 20px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero-sub{font-size:18px;color:var(--muted);max-width:520px;margin:0 0 30px;line-height:1.65}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.proof{display:flex;align-items:center;gap:14px;margin-top:38px;padding-top:28px;border-top:1px solid var(--line);flex-wrap:wrap}
+.avatars{display:flex}
+.avatars span{width:38px;height:38px;border-radius:50%;border:2px solid var(--bg);display:grid;place-items:center;font-size:12px;font-weight:800;color:#FFF6E8;margin-left:-10px}
+.avatars span:first-child{margin-left:0}
+.proof p{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
+.proof p b{color:var(--ink);display:block;font-size:14.5px}
+.stars{display:inline-flex;gap:2px;color:var(--gold);vertical-align:-2px}
+.hero-img{position:relative}
+.hero-img>img{width:100%;height:540px;object-fit:cover;border-radius:var(--r-lg);border:1px solid var(--line)}
+.hero-card{position:absolute;left:20px;bottom:20px;right:20px;background:color-mix(in srgb, var(--surface) 92%, transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;display:flex;gap:14px;align-items:center}
+.hero-card .ic{flex:0 0 40px;width:40px;height:40px;border-radius:10px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent)}
+@media (prefers-color-scheme: dark){.hero-card .ic{color:var(--gold)}}
+.hero-card b{font-size:14.5px;display:block;letter-spacing:-.01em}
+.hero-card p{font-size:13.5px;color:var(--muted);margin:2px 0 0;line-height:1.5}
+
+/* ---------- Section heads ---------- */
+.kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:14px}
+.sec-head{max-width:640px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(30px,3.8vw,44px);margin:0 0 14px}
+.sec-head p{color:var(--muted);font-size:16.5px;margin:0;line-height:1.65}
+
+/* ---------- Steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px;transition:transform .3s var(--ease),border-color .3s}
+.step:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+.step .ic{width:46px;height:46px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:18px}
+@media (prefers-color-scheme: dark){.step .ic{color:var(--gold)}}
+.step h3{font-size:17.5px;margin:0 0 8px}
+.step p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.65}
+.step .n{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--faint);display:block;margin-bottom:14px}
+
+/* ---------- Bento ---------- */
+.bento-sec{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.bcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px;transition:transform .3s var(--ease),border-color .3s}
+.bcard:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+.bcard .ic{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:16px}
+@media (prefers-color-scheme: dark){.bcard .ic{color:var(--gold)}}
+.bcard h3{font-size:17px;margin:0 0 8px}
+.bcard p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.65}
+.bcard.wide{grid-column:span 2}
+.bcard.photo{grid-column:span 2;grid-row:span 2;padding:0;overflow:hidden;position:relative;min-height:340px}
+.bcard.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.bcard.photo:hover img{transform:scale(1.03)}
+.bcard.photo .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 26px 24px;background:linear-gradient(transparent,rgba(18,9,3,.82));color:#FFF3DC}
+.bcard.photo .cap b{font-size:18px;letter-spacing:-.02em;display:block}
+.bcard.photo .cap p{color:#E4D3B8;font-size:14px;margin-top:4px}
+.bcard .big-num{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--ink)}
+.bcard .big-num small{font-size:16px;color:var(--gold);font-weight:800}
+
+/* ---------- Builder ---------- */
+.builder-note{display:flex;gap:12px;align-items:flex-start;background:var(--accent-soft);border:1px solid var(--line);color:var(--ink);border-radius:var(--r-md);padding:15px 18px;font-size:14px;margin-bottom:20px;line-height:1.6}
+.builder-note svg{flex:0 0 20px;margin-top:2px;color:var(--gold)}
+.builder-note span{color:var(--muted)} .builder-note b{color:var(--ink)}
+.builder-shell{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;max-width:100%}
+.builder-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.95fr)}
+.builder-grid>*{min-width:0;max-width:100%}
+.builder-main{padding:32px;min-width:0}
+.size-grid,.flavours,.extras,.slots{min-width:0;max-width:100%}
+.builder-side{background:var(--cocoa);color:var(--cocoa-ink);padding:32px;position:relative}
+.builder-side h3{color:#fff;margin:0 0 6px;font-size:25px}
+.size-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 8px}
+.size-btn{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);padding:15px 14px;text-align:left;min-height:78px;color:var(--ink);transition:border-color .25s,background .25s,transform .25s var(--ease)}
+.size-btn:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+.size-btn b{font-size:20px;display:block;line-height:1;letter-spacing:-.02em}
+.size-btn span{font-size:13px;color:var(--muted);font-weight:600}
+.size-btn small{display:block;color:var(--gold);font-weight:800;margin-top:5px;font-size:13px}
+.size-btn.active{border-color:var(--gold);background:var(--accent-soft)}
+.box-visual{background:#1B0F07;border:1px solid rgba(255,220,160,.12);border-radius:var(--r-lg);padding:20px;margin:20px 0}
+.box-visual-head{display:flex;justify-content:space-between;align-items:center;color:#E9C87A;font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.slots{display:grid;gap:10px;justify-content:center}
+.slot{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.06);border:1.5px dashed rgba(255,217,138,.30);display:grid;place-items:center;transition:.25s}
+.slot.filled{border-style:solid;border-color:rgba(0,0,0,.15);animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.truffle-dot{width:42px;height:42px;border-radius:50%;box-shadow:inset -6px -6px 10px rgba(0,0,0,.35), inset 4px 4px 8px rgba(255,255,255,.25), 0 4px 10px rgba(0,0,0,.3);position:relative}
+.truffle-dot:after{content:"";position:absolute;inset:9px 12px auto;height:8px;border-radius:50%;background:rgba(255,255,255,.35);filter:blur(2px)}
+.progress{height:8px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden;margin-top:16px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#C7A15C,#A97F3D);border-radius:999px;transition:width .3s}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 14px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;min-height:42px;transition:.2s}
+.chip:hover{border-color:var(--line-strong);color:var(--ink)}
+.chip.active{background:var(--accent);color:#FFF6E8;border-color:var(--accent)}
+@media (prefers-color-scheme: dark){.chip.active{color:#221305}}
+.flavours{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.flavour{min-width:0;display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);padding:13px;transition:border-color .25s}
+.flavour:hover{border-color:var(--line-strong)}
+.flavour .dot{flex:0 0 44px}
+.flavour-info{flex:1;min-width:0}
+.flavour-info b{font-size:14.5px;display:block;line-height:1.25;letter-spacing:-.01em}
+.flavour-info span{font-size:12.5px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:10px !important;letter-spacing:.07em;text-transform:uppercase;font-weight:800;color:var(--gold) !important}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;font-weight:700;display:grid;place-items:center;line-height:1;transition:.2s}
+.qty button:hover{border-color:var(--line-strong)}
+.qty button.plus{background:var(--accent);color:#FFF6E8;border-color:var(--accent)}
+@media (prefers-color-scheme: dark){.qty button.plus{color:#221305}}
+.qty b{min-width:20px;text-align:center;font-size:16px}
+.extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.extra{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);padding:14px;cursor:pointer;min-height:52px;transition:border-color .25s}
+.extra:hover{border-color:var(--line-strong)}
+.extra input{width:20px;height:20px;margin-top:2px;accent-color:var(--gold);flex-shrink:0}
+.extra b{font-size:14px;display:block}
+.extra span{font-size:12.5px;color:var(--muted)}
+.field{margin-top:16px}
+.field label{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#E9C87A;display:block;margin-bottom:8px}
+.field input,.field select,.field textarea{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:var(--r-md);padding:13px 14px;font-size:15px;font-family:inherit;min-height:48px}
+.field input::placeholder,.field textarea::placeholder{color:rgba(245,235,220,.45)}
+.field select option{color:#241A12}
+.summary-line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.14);font-size:14px}
+.summary-line span{color:var(--cocoa-muted)}
+.total-row{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 6px}
+.total-row b{font-size:28px;color:#fff;letter-spacing:-.02em}
+.total-row span{color:#E9C87A;font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.07em}
+.hint{font-size:13.5px;color:#EDE0C8;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-md);padding:12px 14px;margin:14px 0;line-height:1.55}
+
+/* ---------- Presets ---------- */
+.presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.preset{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);background:var(--surface);text-align:left;padding:0;color:var(--ink);transition:transform .3s var(--ease),border-color .3s}
+.preset:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+.preset img{height:190px;width:100%;object-fit:cover}
+.preset-body{padding:24px}
+.preset-body h3{margin:0 0 6px;font-size:18px}
+.preset-body p{color:var(--muted);font-size:14.5px;margin:0 0 18px;line-height:1.6}
+.preset-link{font-weight:700;font-size:14.5px;color:var(--gold);display:inline-flex;gap:6px;align-items:center}
+
+/* ---------- Flavour menu ---------- */
+.flavour-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.fcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;transition:transform .3s var(--ease),border-color .3s}
+.fcard:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+.fcard .big-dot{width:52px;height:52px;margin-bottom:14px}
+.fcard h3{margin:0 0 5px;font-size:16px}
+.fcard p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6}
+
+/* ---------- Testimonials ---------- */
+.testi-sec{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.testis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.testi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px;display:flex;flex-direction:column;gap:18px;transition:transform .3s var(--ease),border-color .3s}
+.testi:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+.testi blockquote{margin:0;font-size:16px;line-height:1.65;letter-spacing:-.01em}
+.testi-who{display:flex;gap:13px;align-items:center;margin-top:auto}
+.testi-who .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#FFF6E8;flex:0 0 46px}
+.testi-who b{font-size:14.5px;display:block;line-height:1.3}
+.testi-who span{font-size:13px;color:var(--muted);display:block}
+
+/* ---------- FAQ ---------- */
+.faq{border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);margin-bottom:10px;overflow:hidden;transition:border-color .25s}
+.faq:hover{border-color:var(--line-strong)}
+.faq summary{padding:20px 22px;font-weight:700;cursor:pointer;min-height:52px;display:flex;align-items:center;font-size:15.5px}
+.faq p{padding:0 22px 20px;color:var(--muted);margin:0;line-height:1.65}
+
+/* ---------- Final CTA ---------- */
+.cta-sec{padding:0 0 104px}
+.cta-band{background:var(--cocoa);border-radius:var(--r-lg);padding:52px;color:var(--cocoa-ink);display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;overflow:hidden;position:relative}
+.cta-band::before{content:"";position:absolute;inset:0;background:radial-gradient(480px 300px at 100% 0%, rgba(199,161,92,.20), transparent 60%);pointer-events:none}
+.cta-band h2{font-size:clamp(28px,3.4vw,40px);color:#fff;margin:0 0 12px;position:relative}
+.cta-band p{color:var(--cocoa-muted);margin:0 0 26px;line-height:1.65;position:relative;max-width:480px}
+.cta-band img{border-radius:var(--r-md);height:280px;width:100%;object-fit:cover;position:relative}
+
+/* ---------- Footer / misc ---------- */
+footer{padding:44px 0 110px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+footer a{font-weight:700;text-decoration:none;color:var(--ink)}
+.float-wa{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 10px 26px rgba(20,60,35,.30);text-decoration:none;transition:transform .25s var(--ease)}
+.float-wa:hover{transform:translateY(-2px)}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:92px;background:#221305;color:#FFE9B8;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:70;white-space:nowrap;max-width:92vw;text-overflow:ellipsis;overflow:hidden}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important} html{scroll-behavior:auto}}
+
+@media(max-width:960px){
+  section{padding:72px 0}
+  .hero{padding:56px 0 72px}
+  .hero-grid,.builder-grid,.cta-band{grid-template-columns:1fr}
+  .hero-img>img{height:380px}
+  .steps,.presets,.testis{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr 1fr}
+  .bcard.photo{grid-column:span 2;min-height:280px}
+  .bcard.wide{grid-column:span 2}
+  .flavour-cards{grid-template-columns:1fr 1fr}
+  .nav a:not(.btn){display:none}
+  .builder-main{padding:22px} .builder-side{padding:24px}
+  .cta-sec{padding-bottom:72px}
+  .cta-band{padding:34px 26px}
+}
+@media(max-width:560px){
+  .flavours,.extras{grid-template-columns:minmax(0,1fr)}
+  .size-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flavour-cards{grid-template-columns:minmax(0,1fr)}
+  .bento{grid-template-columns:1fr}
+  .bcard.photo,.bcard.wide{grid-column:span 1}
+  .slot{width:46px;height:46px} .truffle-dot{width:36px;height:36px}
+  .hero-card{left:12px;right:12px;bottom:12px}
+  .proof{gap:10px}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <a class="logo" href="#top"><img class="logo-img" src="assets/logo.jpg" alt="Logo oficial A² Truffles — A² em chocolate com redemoinho de chocolate derretido e coração vermelho"/><span><b>A² TRUFFLES</b><span>Chocolataria Artesanal</span></span></a>
+  <nav class="nav">
+    <a href="#beneficios">Benefícios</a><a href="#sabores">Sabores</a><a href="#depoimentos">Depoimentos</a><a href="#faq">Dúvidas</a>
+    <a class="btn btn-accent" href="#montar">Montar a minha caixa</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap"><div class="hero-grid">
+  <div>
+    <img class="hero-logo" src="assets/logo.jpg" alt="Logo oficial A² Truffles — A² em chocolate com redemoinho de chocolate derretido e coração vermelho"/>
+    <h1>A sua caixa de trufas, <em>à sua medida.</em></h1>
+    <p class="hero-sub">Escolha o tamanho, combine os sabores e finalize no WhatsApp em menos de dois minutos. Cada caixa é feita à mão, por encomenda, em Lisboa — sem cadastro e sem complicação.</p>
+    <div class="hero-cta">
+      <a href="#montar" class="btn btn-accent">Montar a minha caixa</a>
+      <a href="#sabores" class="btn btn-ghost">Ver os 12 sabores</a>
+    </div>
+    <div class="proof">
+      <div class="avatars" aria-hidden="true"><span style="background:#5C3420">MC</span><span style="background:#7A4A22">JA</span><span style="background:#3E4A2E">ID</span><span style="background:#6B2E3B">RS</span></div>
+      <p><b><span class="stars" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span> Quem recebe, repete</b>Caixas montadas para aniversários, eventos e presentes corporativos.</p>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="assets/hero.jpg" alt="Caixa aberta de trufas de chocolate artesanal com cobertura de cacau"/>
+    <div class="hero-card">
+      <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.7-9A5.4 5.4 0 0 1 12 6.4 5.4 5.4 0 0 1 21.7 12c-2.2 4.4-9.7 9-9.7 9z"/></svg></div>
+      <div><b>Feito por encomenda, nunca de prateleira</b><p>A sua caixa só é montada depois do pedido — chocolate fresco, no ponto certo.</p></div>
+    </div>
+  </div>
+</div></div></div>
+
+<section id="como" style="padding-top:24px"><div class="wrap">
+  <div class="sec-head"><div class="kicker">Como funciona</div><h2>Do clique à caixa em três passos</h2><p>Sem formulários longos nem pagamentos antecipados: monta aqui, confirma connosco no WhatsApp.</p></div>
+  <div class="steps">
+    <div class="step"><span class="n">PASSO 01</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></div><h3>Escolha o tamanho</h3><p>De uma caixinha para mimar alguém a uma caixa de celebração para partilhar: 4, 6, 9, 12, 16 ou 24 trufas.</p></div>
+    <div class="step"><span class="n">PASSO 02</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18M3.5 9h17M3.5 15h17"/></svg></div><h3>Combine os sabores</h3><p>Toque em + e − e veja a caixa a encher em tempo real. Repita o favorito ou experimente os doze.</p></div>
+    <div class="step"><span class="n">PASSO 03</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></div><h3>Finalize no WhatsApp</h3><p>O pedido chega organizado à nossa conversa. Confirmamos disponibilidade, pagamento e entrega consigo.</p></div>
+  </div>
+</div></section>
+
+<section id="beneficios" class="bento-sec"><div class="wrap">
+  <div class="sec-head"><div class="kicker">Porquê a A²</div><h2>Chocolate a sério, sem atalhos</h2><p>Pequenos lotes, ingredientes escolhidos um a um e acabamento manual em cada caixa que sai do atelier.</p></div>
+  <div class="bento">
+    <div class="bcard photo"><img src="assets/truffles2.webp" alt="Seleção colorida de trufas artesanais A² Truffles em enquadramento editorial"/><div class="cap"><b>12 sabores autorais</b><p>Do clássico belga ao vinho do Porto — cada receita é afinada em pequenos lotes.</p></div></div>
+    <div class="bcard wide"><div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-4 3-8 8-10 5-2 8-1 8-1s.5 3.5-1 8c-1.7 5-5 9-8 10z"/><path d="M4 21c4-6 8-9 12-11"/></svg></div><h3>Chocolate belga, ganache cremosa</h3><p>Base de chocolate belga a 54% e 70%, com recheios de fruta fresca, praliné crocante e reduções feitas no atelier — nada de aromas artificiais.</p></div>
+    <div class="bcard"><div class="big-num">48<small>h</small></div><p style="margin-top:10px">É o tempo ideal entre o seu pedido e a caixa pronta. Encomende com antecedência e garantimos frescura máxima.</p></div>
+    <div class="bcard"><div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.7-9A5.4 5.4 0 0 1 12 6.4 5.4 5.4 0 0 1 21.7 12c-2.2 4.4-9.7 9-9.7 9z"/></svg></div><h3>Feito à mão, uma a uma</h3><p>Cada trufa é enrolada e acabada manualmente. Nenhuma caixa sai igual à outra — e é assim que deve ser.</p></div>
+    <div class="bcard"><div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div><h3>Cartão escrito à mão</h3><p>A sua mensagem, escrita por nós com caligrafia cuidada. O detalhe que transforma uma caixa num presente.</p></div>
+    <div class="bcard wide"><div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></div><h3>Entrega em Lisboa e arredores</h3><p>Levantamento no atelier ou entrega local combinada no WhatsApp, com o cuidado que o chocolate merece — caixa rígida e transporte protegido.</p></div>
+  </div>
+</div></section>
+
+<section id="montar"><div class="wrap">
+  <div class="sec-head"><div class="kicker">Monte a sua caixa</div><h2>A caixa enche à medida que escolhe</h2><p>Veja cada trufa a entrar na caixa em tempo real. Quando estiver completa, envie — tratamos do resto consigo.</p></div>
+
+  <div class="builder-note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><b>Como usar:</b> <span>monte a caixa abaixo para organizar o seu pedido. A disponibilidade, os sabores do dia e o valor final são sempre confirmados pela A² Truffles consigo no WhatsApp antes de fechar — montar aqui não é compromisso.</span></div></div>
+
+  <div class="builder-shell"><div class="builder-grid">
+    <div class="builder-main">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><b style="font-size:16px;letter-spacing:-.01em">1 · Tamanho da caixa</b><label style="font-weight:600;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:8px">Qtd. de caixas <select id="boxQty" style="min-height:44px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);padding:0 10px;font-weight:700;font-family:inherit"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div>
+      <div class="size-grid" id="sizeGrid"></div>
+
+      <div class="box-visual">
+        <div class="box-visual-head"><span>Sua caixa A²</span><span id="fillLabel">0 / 9</span></div>
+        <div class="slots" id="slots"></div>
+        <div class="progress"><i id="progressBar" style="width:0%"></i></div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><b style="font-size:16px;letter-spacing:-.01em">2 · Escolha os sabores</b><div style="display:flex;gap:8px"><button class="chip" id="surpriseBtn" type="button">Surpreende-me</button><button class="chip" id="clearBtn" type="button">Limpar</button></div></div>
+      <div class="filters" id="filters">
+        <button class="chip active" data-filter="all" type="button">Todos</button>
+        <button class="chip" data-filter="classico" type="button">Clássicos</button>
+        <button class="chip" data-filter="frutado" type="button">Frutados</button>
+        <button class="chip" data-filter="especial" type="button">Especiais</button>
+      </div>
+      <div class="flavours" id="flavourList"></div>
+
+      <b style="font-size:16px;letter-spacing:-.01em;display:block;margin-top:26px">3 · Deixe ainda mais especial</b>
+      <div class="extras" id="extrasList"></div>
+
+      <div class="field" style="margin-top:20px"><label style="color:var(--gold)">Ocasião</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap" id="occasionRow">
+          <button class="chip active" data-occ="Para mim" type="button">Para mim</button>
+          <button class="chip" data-occ="Presente" type="button">Presente</button>
+          <button class="chip" data-occ="Aniversário" type="button">Aniversário</button>
+          <button class="chip" data-occ="Romântico" type="button">Romântico</button>
+          <button class="chip" data-occ="Corporativo / Evento" type="button">Corporativo</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="builder-side">
+      <h3>Resumo do pedido</h3>
+      <p style="color:var(--cocoa-muted);font-size:14px;margin:0;line-height:1.6">Confirme tudo e finalize connosco no WhatsApp. O pagamento e a entrega são combinados na conversa.</p>
+      <div id="summaryLines" style="margin-top:14px"></div>
+      <div class="total-row"><span>Total estimado</span><b id="totalPrice">€0,00</b></div>
+      <div class="hint" id="statusHint">Escolha os sabores para encher a sua caixa.</div>
+
+      <div class="field"><label>Seu nome *</label><input id="custName" placeholder="Ex.: Ana Silva" autocomplete="name"/></div>
+      <div class="field"><label>Data pretendida</label><input id="custDate" type="date"/></div>
+      <div class="field"><label>Mensagem no cartão (se tiver)</label><input id="cardMsg" placeholder="Ex.: Parabéns! Com amor, Ana"/></div>
+      <div class="field"><label>Observações</label><textarea id="custNotes" rows="2" placeholder="Alergias, local de entrega, horário..."></textarea></div>
+
+      <button class="btn btn-green" id="waBtn" style="width:100%;margin-top:20px;font-size:16px">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.3.8-1.7 1.6-2.4 1.6-.6.1-1.4.1-2.3-.1a18 18 0 0 1-2.1-.6c-3.7-1.6-6.1-5.3-6.3-5.6-.2-.3-1.5-2-1.5-3.9s1-2.8 1.3-3.2c.3-.4.7-.5.9-.5h.7c.2 0 .5 0 .7.6l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+        Finalizar pelo WhatsApp
+      </button>
+      <p style="text-align:center;font-size:13px;color:var(--cocoa-muted);margin:12px 0 0">Abre o WhatsApp para <b style="color:#fff">+351 911 112 125</b> com o pedido já escrito.</p>
+      <button class="btn" id="copyBtn" style="width:100%;margin-top:10px;color:#fff;border:1px solid rgba(255,255,255,.3);background:transparent">Copiar resumo do pedido</button>
+    </aside>
+  </div></div>
+</div></section>
+
+<section id="presets" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><div class="kicker">Sem ideias?</div><h2>Comece por uma favorita da casa</h2><p>Um toque e a caixa fica montada. Depois pode trocar qualquer sabor antes de enviar.</p></div>
+  <div class="presets">
+    <button class="preset" data-preset="classica"><img src="assets/box1.webp" alt="Caixa de seleção clássica de trufas variadas"/><div class="preset-body"><h3>A Clássica — 12 trufas</h3><p>Belga, avelã, café e caramelo salgado. A combinação que nunca falha.</p><span class="preset-link">Usar esta caixa <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+    <button class="preset" data-preset="frutada"><img src="assets/truffles2.webp" alt="Trufas coloridas com sabores frutados e florais"/><div class="preset-body"><h3>A Frutada — 9 trufas</h3><p>Maracujá, morango, limão siciliano e framboesa. Fresca e vibrante.</p><span class="preset-link">Usar esta caixa <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+    <button class="preset" data-preset="intensa"><img src="assets/truffles3.jpg" alt="Trufas intensas de chocolate negro variadas"/><div class="preset-body"><h3>A Intensa — 9 trufas</h3><p>Chocolate 70%, café espresso, vinho do Porto e menta. Para puristas.</p><span class="preset-link">Usar esta caixa <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+  </div>
+</div></section>
+
+<section id="sabores" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><div class="kicker">O menu</div><h2>12 sabores, combinações sem fim</h2><p>Todos feitos em pequenos lotes, com chocolate de qualidade e recheios cremosos. Alguns têm álcool ou frutos secos — avise-nos sobre alergias nas observações.</p></div>
+  <div class="flavour-cards" id="flavourCards"></div>
+</div></section>
+
+<section id="depoimentos" class="testi-sec"><div class="wrap">
+  <div class="sec-head"><div class="kicker">Depoimentos</div><h2>Quem ofereceu, voltou</h2><p>Presentes pessoais, eventos e empresas: o que dizem de quem já montou a sua caixa.</p></div>
+  <div class="testis">
+    <article class="testi">
+      <span class="stars" aria-label="5 estrelas"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span>
+      <blockquote>“Encomendei 30 caixas para oferecer a clientes da empresa. Chegaram impecáveis, cada uma com o cartão escrito à mão. Recebi mensagens de agradecimento durante uma semana.”</blockquote>
+      <div class="testi-who"><span class="av" style="background:#5C3420">MC</span><div><b>Mariana Costa</b><span>Gestora de Marketing · Lisboa</span></div></div>
+    </article>
+    <article class="testi">
+      <span class="stars" aria-label="5 estrelas"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span>
+      <blockquote>“A caixa de 12 com maracujá e vinho do Porto tornou-se o meu presente de assinatura. Já a ofereci umas cinco vezes e nunca falha — a apresentação é tão boa como o sabor.”</blockquote>
+      <div class="testi-who"><span class="av" style="background:#7A4A22">JA</span><div><b>João Almeida</b><span>Cliente habitual · Cascais</span></div></div>
+    </article>
+    <article class="testi">
+      <span class="stars" aria-label="5 estrelas"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span>
+      <blockquote>“Montei a caixa no telemóvel em dois minutos e tratei de tudo pelo WhatsApp. Para os eventos que organizo, é o fornecedor mais simples com quem já trabalhei.”</blockquote>
+      <div class="testi-who"><span class="av" style="background:#3E4A2E">ID</span><div><b>Inês Duarte</b><span>Organizadora de Eventos · Lisboa</span></div></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="sec-head"><div class="kicker">Dúvidas frequentes</div><h2>Antes de pedir</h2></div>
+  <div style="max-width:820px">
+  <details class="faq"><summary>Como pago e recebo a minha caixa?</summary><p>Finalize o pedido aqui e ele abre pronto no WhatsApp. Lá confirmamos consigo o valor final, o pagamento e a entrega ou levantamento — tudo na mesma conversa.</p></details>
+  <details class="faq"><summary>Com quanto tempo de antecedência devo pedir?</summary><p>Como tudo é feito por encomenda, o ideal é pedir com pelo menos 48 horas de antecedência. Para eventos e quantidades maiores, fale connosco com mais tempo.</p></details>
+  <details class="faq"><summary>Posso montar uma caixa só com um sabor?</summary><p>Pode! Encha a caixa toda com o seu favorito ou misture como quiser — o montador aceita qualquer combinação até completar o tamanho escolhido.</p></details>
+  <details class="faq"><summary>E se tiver alergias?</summary><p>Escreva nas observações do pedido. Alguns sabores contêm frutos secos, leite ou álcool (como o Vinho do Porto) e ajudamos a escolher alternativas seguras.</p></details>
+  </div>
+</div></section>
+
+<div class="cta-sec"><div class="wrap"><div class="cta-band">
+  <div><h2>Um evento, casamento ou presente corporativo?</h2><p>Fazemos caixas em quantidade, com cartão e embalagem personalizada. Fale connosco e montamos uma proposta à sua medida, sem compromisso.</p><a class="btn btn-light" href="https://wa.me/351911112125?text=Ol%C3%A1%20A%C2%B2%20Truffles!%20Quero%20uma%20proposta%20para%20um%20evento%20%2F%20presente%20corporativo." target="_blank" rel="noopener">Pedir proposta no WhatsApp</a></div>
+  <img src="assets/box1.webp" alt="Caixa de trufas artesanais pronta para oferta"/>
+</div></div></div>
+</main>
+
+<footer><div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+  <div><b style="color:var(--ink)">A² Truffles</b> · Chocolataria artesanal, Lisboa<br/>Pedidos pelo WhatsApp <a href="https://wa.me/351911112125" target="_blank" rel="noopener">+351 911 112 125</a></div>
+  <div><a href="https://www.instagram.com/a2truffles" target="_blank" rel="noopener">@a2truffles no Instagram ↗</a><br/>Preços estimados — valor final confirmado no WhatsApp.</div>
+</div></footer>
+
+<a class="float-wa" href="https://wa.me/351911112125?text=Ol%C3%A1%20A%C2%B2%20Truffles!%20Quero%20saber%20mais%20sobre%20as%20trufas." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg width="29" height="29" viewBox="0 0 24 24" fill="white"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.3.8-1.7 1.6-2.4 1.6-.6.1-1.4.1-2.3-.1a18 18 0 0 1-2.1-.6c-3.7-1.6-6.1-5.3-6.3-5.6-.2-.3-1.5-2-1.5-3.9s1-2.8 1.3-3.2c.3-.4.7-.5.9-.5h.7c.2 0 .5 0 .7.6l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg></a>
+<div class="toast" id="toast">Caixa aplicada! Veja o resumo →</div>
+
+<script>
+var WA_NUMBER = "351911112125";
+var SIZES = [
+  {n:4, price:9.90, label:"Para provar"},
+  {n:6, price:13.90, label:"Para mimar"},
+  {n:9, price:19.90, label:"A favorita"},
+  {n:12, price:25.90, label:"Para oferecer"},
+  {n:16, price:33.90, label:"Para partilhar"},
+  {n:24, price:47.90, label:"A celebração"}
+];
+var FLAVOURS = [
+  {id:"belga", name:"Chocolate Belga", desc:"Ganache clássica 54% com cacau", cat:"classico", color:"#4A2410", tag:""},
+  {id:"avela", name:"Avelã Praliné", desc:"Praliné crocante de avelã", cat:"classico", color:"#8A5A2B", tag:""},
+  {id:"cafe", name:"Café Espresso", desc:"Espresso intenso e chocolate negro", cat:"classico", color:"#2E1A0E", tag:""},
+  {id:"caramelo", name:"Caramelo Salgado", desc:"Caramelo com flor de sal", cat:"classico", color:"#B7792B", tag:""},
+  {id:"maracuja", name:"Maracujá", desc:"Maracujá fresco e chocolate branco", cat:"frutado", color:"#E9A820", tag:""},
+  {id:"morango", name:"Morango", desc:"Morango natural, toque floral", cat:"frutado", color:"#C94F6D", tag:""},
+  {id:"limao", name:"Limão Siciliano", desc:"Limão siciliano e baunilha", cat:"frutado", color:"#D9C84A", tag:""},
+  {id:"framboesa", name:"Framboesa", desc:"Framboesa com chocolate negro", cat:"frutado", color:"#9E2A4A", tag:""},
+  {id:"pistache", name:"Pistache", desc:"Creme de pistache siciliano", cat:"especial", color:"#7A8B3D", tag:""},
+  {id:"porto", name:"Vinho do Porto", desc:"Redução de vinho do Porto · com álcool", cat:"especial", color:"#5B2333", tag:"Com álcool"},
+  {id:"coco", name:"Coco Tostado", desc:"Coco tostado e chocolate de leite", cat:"especial", color:"#EDE6DA", tag:""},
+  {id:"menta", name:"Menta & Cacau", desc:"Menta fresca e chocolate 70%", cat:"especial", color:"#3E6B4F", tag:""}
+];
+var EXTRAS = [
+  {id:"presente", name:"Embalagem presente premium", desc:"Caixa rígida com laço e papel de seda", price:3.00},
+  {id:"cartao", name:"Cartão com mensagem", desc:"A sua mensagem escrita à mão", price:2.00},
+  {id:"laco", name:"Laço de cetim dourado", desc:"Acabamento especial para oferta", price:1.50},
+  {id:"entrega", name:"Entrega local", desc:"Valor confirmado por zona no WhatsApp", price:4.90}
+];
+var PRESETS = {
+  classica:{size:12, mix:{belga:3, avela:3, cafe:3, caramelo:3}},
+  frutada:{size:9, mix:{maracuja:3, morango:2, limao:2, framboesa:2}},
+  intensa:{size:9, mix:{belga:3, cafe:2, porto:2, menta:2}}
+};
+var state = { size:9, counts:{}, extras:{}, occasion:"Para mim", filter:"all" };
+FLAVOURS.forEach(function(f){ state.counts[f.id]=0; });
+EXTRAS.forEach(function(e){ state.extras[e.id]=false; });
+
+function eur(v){ return "€" + v.toFixed(2).replace(".", ","); }
+function totalCount(){ return FLAVOURS.reduce(function(s,f){return s+state.counts[f.id];},0); }
+function sizeObj(){ return SIZES.find(function(s){return s.n===state.size;}); }
+function boxQty(){ return parseInt(document.getElementById("boxQty").value,10)||1; }
+function extrasTotal(){ return EXTRAS.reduce(function(s,e){return s+(state.extras[e.id]?e.price:0);},0); }
+function grandTotal(){ return (sizeObj().price * boxQty()) + extrasTotal(); }
+
+function renderSizes(){
+  var el=document.getElementById("sizeGrid"); el.innerHTML="";
+  SIZES.forEach(function(s){
+    var b=document.createElement("button"); b.type="button"; b.className="size-btn"+(s.n===state.size?" active":"");
+    b.innerHTML="<b>"+s.n+" <span style='font-size:13px'>trufas</span></b><span>"+s.label+"</span><small>"+eur(s.price)+"</small>";
+    b.onclick=function(){ state.size=s.n; trimToSize(); renderAll(); };
+    el.appendChild(b);
+  });
+}
+function trimToSize(){
+  var excess = totalCount() - state.size;
+  if(excess<=0) return;
+  for(var i=FLAVOURS.length-1;i>=0 && excess>0;i--){
+    var f=FLAVOURS[i]; var take=Math.min(state.counts[f.id], excess);
+    state.counts[f.id]-=take; excess-=take;
+  }
+}
+function renderSlots(){
+  var cols = state.size<=6?3:(state.size<=12?4:6);
+  if(state.size===9) cols=3; if(state.size===16) cols=4;
+  var narrow = window.innerWidth < 500;
+  var colW = state.size>=24 ? (narrow?40:44) : (narrow?46:52);
+  var el=document.getElementById("slots"); el.style.gridTemplateColumns="repeat("+cols+","+colW+"px)"; el.style.gap = narrow ? "7px" : "10px";
+  el.innerHTML="";
+  var flat=[];
+  FLAVOURS.forEach(function(f){ for(var i=0;i<state.counts[f.id];i++) flat.push(f); });
+  for(var i=0;i<state.size;i++){
+    var d=document.createElement("div"); d.className="slot"+(flat[i]?" filled":"");
+    d.style.width=colW+"px"; d.style.height=colW+"px";
+    if(flat[i]){ var dot=document.createElement("div"); dot.className="truffle-dot"; dot.style.width=(colW-10)+"px"; dot.style.height=(colW-10)+"px"; dot.style.background="radial-gradient(circle at 32% 28%, "+flat[i].color+", #1c0d05 130%)"; dot.title=flat[i].name; d.appendChild(dot); }
+    el.appendChild(d);
+  }
+  document.getElementById("fillLabel").textContent = totalCount()+" / "+state.size;
+  document.getElementById("progressBar").style.width = Math.round(totalCount()/state.size*100)+"%";
+}
+function renderFlavours(){
+  var el=document.getElementById("flavourList"); el.innerHTML="";
+  FLAVOURS.filter(function(f){return state.filter==="all"||f.cat===state.filter;}).forEach(function(f){
+    var row=document.createElement("div"); row.className="flavour";
+    row.innerHTML="<div class='dot truffle-dot' style='background:radial-gradient(circle at 32% 28%, "+f.color+", #1c0d05 130%)'></div>"+
+      "<div class='flavour-info'>"+(f.tag?"<span class='tag'>"+f.tag+"</span>":"")+"<b>"+f.name+"</b><span>"+f.desc+"</span></div>"+
+      "<div class='qty'><button type='button' aria-label='Remover "+f.name+"'>−</button><b>"+state.counts[f.id]+"</b><button type='button' class='plus' aria-label='Adicionar "+f.name+"'>+</button></div>";
+    var btns=row.querySelectorAll(".qty button");
+    btns[0].onclick=function(){ if(state.counts[f.id]>0){state.counts[f.id]--; renderAll();} };
+    btns[1].onclick=function(){ if(totalCount()<state.size){state.counts[f.id]++; renderAll();} else { showToast("Caixa cheia — aumente o tamanho ou remova um sabor"); } };
+    el.appendChild(row);
+  });
+}
+function renderExtras(){
+  var el=document.getElementById("extrasList"); el.innerHTML="";
+  EXTRAS.forEach(function(e){
+    var lab=document.createElement("label"); lab.className="extra";
+    lab.innerHTML="<input type='checkbox' "+(state.extras[e.id]?"checked":"")+"/><span><b>"+e.name+" · +"+eur(e.price)+"</b><span>"+e.desc+"</span></span>";
+    lab.querySelector("input").onchange=function(ev){ state.extras[e.id]=ev.target.checked; renderSummary(); };
+    el.appendChild(lab);
+  });
+}
+function renderSummary(){
+  var el=document.getElementById("summaryLines"); var q=boxQty(); var html="";
+  html+="<div class='summary-line'><span>Caixa de "+state.size+" trufas"+(q>1?" × "+q:"")+"</span><b>"+eur(sizeObj().price*q)+"</b></div>";
+  FLAVOURS.filter(function(f){return state.counts[f.id]>0;}).forEach(function(f){
+    html+="<div class='summary-line'><span>"+f.name+"</span><b>× "+state.counts[f.id]+"</b></div>";
+  });
+  EXTRAS.filter(function(e){return state.extras[e.id];}).forEach(function(e){
+    html+="<div class='summary-line'><span>"+e.name+"</span><b>"+eur(e.price)+"</b></div>";
+  });
+  html+="<div class='summary-line'><span>Ocasião</span><b>"+state.occasion+"</b></div>";
+  el.innerHTML=html;
+  document.getElementById("totalPrice").textContent=eur(grandTotal());
+  var missing=state.size-totalCount();
+  var hint=document.getElementById("statusHint");
+  if(missing>0) hint.textContent="Faltam "+missing+" trufa"+(missing>1?"s":"")+" para completar a caixa. Pode enviar mesmo assim e terminamos juntos no WhatsApp.";
+  else hint.textContent="Caixa completa! Está perfeita para enviar. Confira o nome e finalize pelo WhatsApp.";
+}
+function renderCards(){
+  var el=document.getElementById("flavourCards"); el.innerHTML="";
+  FLAVOURS.forEach(function(f){
+    var d=document.createElement("div"); d.className="fcard";
+    d.innerHTML="<div class='big-dot truffle-dot' style='background:radial-gradient(circle at 32% 28%, "+f.color+", #1c0d05 130%)'></div><h3>"+f.name+"</h3><p>"+f.desc+"</p>"+(f.tag?"<p style='color:var(--gold);font-weight:800;font-size:11px;letter-spacing:.07em;text-transform:uppercase;margin-top:8px'>"+f.tag+"</p>":"");
+    el.appendChild(d);
+  });
+}
+function renderAll(){ renderSizes(); renderSlots(); renderFlavours(); renderSummary(); }
+function showToast(msg){ var t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(function(){t.classList.remove("show");},2600); }
+
+function orderMessage(){
+  var name=document.getElementById("custName").value.trim();
+  var date=document.getElementById("custDate").value;
+  var card=document.getElementById("cardMsg").value.trim();
+  var notes=document.getElementById("custNotes").value.trim();
+  var q=boxQty();
+  var L=[];
+  L.push("Olá A² Truffles! Quero fazer um pedido:");
+  L.push("");
+  L.push("CAIXA: "+state.size+" trufas"+(q>1?" — "+q+" caixas iguais":"")+" ("+eur(sizeObj().price)+" cada)");
+  L.push("Ocasião: "+state.occasion);
+  L.push("");
+  L.push("SABORES ("+totalCount()+"/"+state.size+"):");
+  FLAVOURS.filter(function(f){return state.counts[f.id]>0;}).forEach(function(f){ L.push("• "+f.name+" × "+state.counts[f.id]); });
+  if(totalCount()===0) L.push("• (a escolher convosco)");
+  var ex=EXTRAS.filter(function(e){return state.extras[e.id];});
+  if(ex.length){ L.push(""); L.push("EXTRAS:"); ex.forEach(function(e){ L.push("• "+e.name+" ("+eur(e.price)+")"); }); }
+  L.push("");
+  L.push("Total estimado: "+eur(grandTotal()));
+  if(name) L.push("Nome: "+name);
+  if(date){ var parts=date.split("-"); L.push("Data pretendida: "+parts[2]+"/"+parts[1]+"/"+parts[0]); }
+  if(card) L.push("Mensagem no cartão: \""+card+"\"");
+  if(notes) L.push("Observações: "+notes);
+  L.push("");
+  L.push("Obrigado!");
+  return L.join("\n");
+}
+
+document.getElementById("boxQty").addEventListener("change", renderSummary);
+document.getElementById("clearBtn").onclick=function(){ FLAVOURS.forEach(function(f){state.counts[f.id]=0;}); renderAll(); };
+document.getElementById("surpriseBtn").onclick=function(){
+  FLAVOURS.forEach(function(f){state.counts[f.id]=0;});
+  var pool=FLAVOURS.slice();
+  for(var i=0;i<state.size;i++){ var f=pool[Math.floor(Math.random()*pool.length)]; state.counts[f.id]++; }
+  renderAll(); showToast("Caixa surpresa montada! Pode ajustar antes de enviar.");
+};
+document.querySelectorAll("#filters .chip").forEach(function(c){
+  c.onclick=function(){ document.querySelectorAll("#filters .chip").forEach(function(x){x.classList.remove("active");}); c.classList.add("active"); state.filter=c.getAttribute("data-filter"); renderFlavours(); };
+});
+document.querySelectorAll("#occasionRow .chip").forEach(function(c){
+  c.onclick=function(){ document.querySelectorAll("#occasionRow .chip").forEach(function(x){x.classList.remove("active");}); c.classList.add("active"); state.occasion=c.getAttribute("data-occ"); renderSummary(); };
+});
+document.querySelectorAll(".preset").forEach(function(p){
+  p.onclick=function(){
+    var pr=PRESETS[p.getAttribute("data-preset")]; if(!pr) return;
+    state.size=pr.size; FLAVOURS.forEach(function(f){state.counts[f.id]=0;});
+    Object.keys(pr.mix).forEach(function(k){ state.counts[k]=pr.mix[k]; });
+    renderAll(); showToast("Caixa aplicada! Veja o resumo e finalize →");
+    document.getElementById("montar").scrollIntoView({behavior:"smooth"});
+  };
+});
+document.getElementById("waBtn").onclick=function(){
+  var name=document.getElementById("custName").value.trim();
+  if(!name){ showToast("Escreva o seu nome para podermos atender melhor"); document.getElementById("custName").focus(); return; }
+  var url="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(orderMessage());
+  window.open(url,"_blank");
+};
+document.getElementById("copyBtn").onclick=function(){
+  var txt=orderMessage();
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){showToast("Resumo copiado!");}); }
+  else showToast("Copie o resumo a partir do WhatsApp");
+};
+renderExtras(); renderCards(); renderAll();
+</script>
+</body>
+</html>
