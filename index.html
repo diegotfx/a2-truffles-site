@@ -205,42 +205,6 @@ section{padding:104px 0}
 .total-row span{color:#E8C078;font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.07em}
 .hint{font-size:13.5px;color:#EDE0C8;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-md);padding:12px 14px;margin:14px 0;line-height:1.55}
 
-/* ---------- Pagamento MB WAY ---------- */
-.pay-box{margin-top:18px;background:rgba(255,255,255,.05);border:1px solid rgba(232,192,120,.40);border-radius:var(--r-md);padding:18px}
-.pay-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
-.pay-badge{flex:0 0 auto;background:#E8C078;color:#2A1206;font-weight:800;letter-spacing:.03em;padding:6px 10px;border-radius:8px;font-size:13px;line-height:1.2;margin-top:2px}
-.pay-head b{color:#fff;font-size:16px;display:block;letter-spacing:-.01em}
-.pay-head span{color:var(--cocoa-muted);font-size:13.5px;line-height:1.5;display:block;margin-top:2px}
-.pay-btn{width:100%;background:#E8C078;color:#2A1206;font-size:16px}
-.pay-btn:hover{background:#F0D093;transform:translateY(-1px)}
-.pay-details{margin-top:16px}
-.pay-details[hidden]{display:none}
-.pay-amount{background:rgba(232,192,120,.12);border:1px dashed rgba(232,192,120,.55);border-radius:var(--r-md);padding:14px 16px;text-align:center;margin-bottom:14px}
-.pay-amount span{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#E8C078}
-.pay-amount b{font-size:32px;color:#fff;letter-spacing:-.02em;line-height:1.2;display:block}
-.pay-number{padding:0 2px 12px}
-.pay-number span{font-size:12px;color:var(--cocoa-muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700;display:block;margin-bottom:2px}
-.pay-number b{color:#fff;font-size:19px;letter-spacing:.01em}
-.pay-copy-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pay-copy{border:1px solid rgba(255,255,255,.32);background:transparent;color:#fff;border-radius:var(--r-md);padding:11px 10px;font-weight:700;font-size:14px;min-height:48px;transition:border-color .2s,background .2s}
-.pay-copy:hover{border-color:#E8C078;background:rgba(232,192,120,.10)}
-.pay-steps{margin:18px 0 4px;padding-left:22px;color:#EDE0C8;font-size:14.5px;line-height:1.6}
-.pay-steps li{margin-bottom:5px}
-.pay-steps b{color:#fff}
-.pay-open{width:100%;margin-top:12px;background:transparent;border:1px solid #E8C078;color:#E8C078;font-size:15.5px}
-.pay-open:hover{background:rgba(232,192,120,.12);transform:translateY(-1px)}
-.pay-stores{margin-top:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:var(--r-md);padding:13px 15px}
-.pay-stores[hidden]{display:none}
-.pay-stores p{margin:0 0 10px;font-size:13.5px;color:#EDE0C8;line-height:1.55}
-.pay-store-links{display:flex;gap:8px;flex-wrap:wrap}
-.pay-store{flex:1 1 130px;text-align:center;border:1px solid rgba(255,255,255,.32);color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;border-radius:10px;padding:10px 8px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
-.pay-store:hover{border-color:#E8C078}
-.pay-paid{width:100%;margin-top:14px;font-size:15.5px}
-.pay-note{font-size:12.5px;color:var(--cocoa-muted);line-height:1.55;margin:12px 0 0}
-.pay-note b{color:#EDE0C8}
-.pay-or{display:flex;align-items:center;gap:12px;margin:22px 0 12px;color:var(--cocoa-muted);font-size:13px;font-weight:600}
-.pay-or::before,.pay-or::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.16)}
-
 /* ---------- Delivery ---------- */
 .delivery-box{margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);padding:18px}
 .d-origin{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:var(--muted);margin:0 0 16px;line-height:1.55}
@@ -549,44 +513,12 @@ footer a{display:inline-block;padding:4px 0}
       <div class="total-row"><span>Total estimado</span><b id="totalPrice">€0,00</b></div>
       <div class="hint" id="statusHint">Escolha os sabores para encher a sua caixa.</div>
 
-      <div class="pay-box" id="payBox">
-        <div class="pay-head">
-          <span class="pay-badge">MB WAY</span>
-          <div><b>Pagamento</b><span>Pague já com MB WAY e confirme com o comprovativo no WhatsApp — ou finalize sem pagar já, como preferir.</span></div>
-        </div>
-        <button class="btn pay-btn" id="mbwayBtn" type="button" aria-expanded="false" aria-controls="payDetails">Pagar com MB WAY</button>
-        <div class="pay-details" id="payDetails" hidden>
-          <div class="pay-amount"><span>Valor exato a pagar</span><b id="payAmount">€0,00</b></div>
-          <div class="pay-number"><span>Número MB WAY da A² Truffles</span><b>+351 911 112 125</b></div>
-          <div class="pay-copy-row">
-            <button class="pay-copy" id="copyAmountBtn" type="button">Copiar valor</button>
-            <button class="pay-copy" id="copyNumberBtn" type="button">Copiar número</button>
-          </div>
-          <ol class="pay-steps">
-            <li>Abre a app MB WAY</li>
-            <li>Envia o valor exato para <b>+351 911 112 125</b></li>
-            <li>Volta aqui e toca em <b>“Já paguei”</b></li>
-          </ol>
-          <button class="btn pay-open" id="openMbwayBtn" type="button">Abrir app MB WAY</button>
-          <div class="pay-stores" id="payStores" hidden>
-            <p>A app MB WAY não abriu — pode não estar instalada neste telemóvel. Instale-a aqui:</p>
-            <div class="pay-store-links">
-              <a class="pay-store" href="https://apps.apple.com/pt/app/mb-way/id918126133" target="_blank" rel="noopener">App Store (iPhone)</a>
-              <a class="pay-store" href="http://play.google.com/store/apps/details?id=pt.sibs.android.mbway" target="_blank" rel="noopener">Google Play (Android)</a>
-            </div>
-          </div>
-          <button class="btn btn-green pay-paid" id="paidBtn" type="button">Já paguei — enviar comprovativo no WhatsApp</button>
-          <p class="pay-note"><b>Importante:</b> a confirmação do pagamento é feita pelo comprovativo que enviar no WhatsApp. Depois de tocar em “Já paguei”, anexe o comprovativo do MB WAY na conversa — só assim conseguimos confirmar o seu pagamento.</p>
-        </div>
-      </div>
-
       <div class="field"><label>Seu nome *</label><input id="custName" placeholder="Ex.: Ana Silva" autocomplete="name"/></div>
       <div class="field"><label>Data pretendida</label><input id="custDate" type="date"/></div>
       <div class="field"><label>Mensagem no cartão (se tiver)</label><input id="cardMsg" placeholder="Ex.: Parabéns! Com amor, Ana"/></div>
       <div class="field"><label>Observações</label><textarea id="custNotes" rows="2" placeholder="Alergias, local de entrega, horário..."></textarea></div>
 
-      <div class="pay-or">ou, se preferir pagar depois</div>
-      <button class="btn btn-green" id="waBtn" style="width:100%;font-size:16px">
+      <button class="btn btn-green" id="waBtn" style="width:100%;font-size:16px;margin-top:18px">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.3.8-1.7 1.6-2.4 1.6-.6.1-1.4.1-2.3-.1a18 18 0 0 1-2.1-.6c-3.7-1.6-6.1-5.3-6.3-5.6-.2-.3-1.5-2-1.5-3.9s1-2.8 1.3-3.2c.3-.4.7-.5.9-.5h.7c.2 0 .5 0 .7.6l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
         Finalizar pelo WhatsApp
       </button>
@@ -831,7 +763,6 @@ function renderSummary(){
     di.appendChild(dnote);
   } else { di.hidden=true; }
   document.getElementById("totalPrice").textContent=eur(grandTotal());
-  document.getElementById("payAmount").textContent=eur(grandTotal());
   document.getElementById("barTotal").textContent=eur(grandTotal());
   var missing=state.size-totalCount();
   var hint=document.getElementById("statusHint");
@@ -928,67 +859,6 @@ document.getElementById("copyBtn").onclick=function(){
   else showToast("Copie o resumo a partir do WhatsApp");
 };
 
-/* ---------- Pagamento MB WAY (fluxo manual) ---------- */
-var MBWAY_DISPLAY = "+351 911 112 125";
-function copyText(txt, okMsg){
-  function done(){ showToast(okMsg); }
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(txt).then(done).catch(function(){ fallbackCopy(txt, done); });
-  } else fallbackCopy(txt, done);
-}
-function fallbackCopy(txt, done){
-  var ta=document.createElement("textarea");
-  ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0";
-  document.body.appendChild(ta); ta.focus(); ta.select();
-  try{ document.execCommand("copy"); done(); }catch(e){ showToast("Copie manualmente: "+txt); }
-  document.body.removeChild(ta);
-}
-var payDetails=document.getElementById("payDetails");
-var mbwayBtn=document.getElementById("mbwayBtn");
-mbwayBtn.onclick=function(){
-  var willShow=payDetails.hidden;
-  payDetails.hidden=!willShow;
-  mbwayBtn.setAttribute("aria-expanded", willShow?"true":"false");
-  if(willShow){ document.getElementById("payAmount").textContent=eur(grandTotal()); payDetails.scrollIntoView({behavior:"smooth", block:"nearest"}); }
-};
-document.getElementById("copyAmountBtn").onclick=function(){
-  copyText(grandTotal().toFixed(2).replace(".", ","), "Valor copiado: "+eur(grandTotal()));
-};
-document.getElementById("copyNumberBtn").onclick=function(){
-  copyText(MBWAY_DISPLAY, "Número MB WAY copiado: "+MBWAY_DISPLAY);
-};
-var payStores=document.getElementById("payStores");
-var mbwayTimer=null;
-document.addEventListener("visibilitychange", function(){ if(document.hidden && mbwayTimer){ clearTimeout(mbwayTimer); mbwayTimer=null; } });
-window.addEventListener("blur", function(){ if(mbwayTimer){ clearTimeout(mbwayTimer); mbwayTimer=null; } });
-document.getElementById("openMbwayBtn").onclick=function(){
-  payStores.hidden=true;
-  var started=Date.now();
-  var link=document.createElement("a");
-  link.href="mbway://";
-  link.style.display="none";
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  if(mbwayTimer) clearTimeout(mbwayTimer);
-  mbwayTimer=setTimeout(function(){
-    mbwayTimer=null;
-    if(!document.hidden && Date.now()-started<4000){ payStores.hidden=false; payStores.scrollIntoView({behavior:"smooth", block:"nearest"}); }
-  }, 2000);
-};
-function paidMessage(){
-  var msg=orderMessage();
-  var pay="PAGAMENTO: MB WAY\nJá paguei "+eur(grandTotal())+" por MB WAY para "+MBWAY_DISPLAY+".\nEnvio de seguida, nesta conversa, o comprovativo do pagamento MB WAY.";
-  if(msg.indexOf("\nObrigado!")>=0) msg=msg.replace("\nObrigado!", "\n"+pay+"\n\nObrigado!");
-  else msg+="\n\n"+pay;
-  return msg;
-}
-document.getElementById("paidBtn").onclick=function(){
-  var name=document.getElementById("custName").value.trim();
-  if(!name){ showToast("Escreva o seu nome para podermos atender melhor"); document.getElementById("custName").focus(); return; }
-  var url="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(paidMessage());
-  window.open(url,"_blank");
-};
 /* ---------- Mobile menu ---------- */
 var burgerBtn=document.getElementById("burgerBtn"), mobileMenu=document.getElementById("mobileMenu");
 function closeMenu(){ mobileMenu.classList.remove("open"); burgerBtn.setAttribute("aria-expanded","false"); burgerBtn.setAttribute("aria-label","Abrir menu"); }
@@ -1056,22 +926,154 @@ function geocodeFailure(){
   setDeliveryStatus("Não encontrámos essa morada. Verifique a rua, o número e o código-postal — ou finalize o pedido e confirmamos a entrega consigo no WhatsApp.", true);
   calcBtn.disabled=false; calcBtn.textContent="Calcular entrega";
 }
+function finishCalcBtn(){ calcBtn.disabled=false; calcBtn.textContent="Calcular entrega"; }
+
+/* ---------- Resolução local de moradas (sem rede) ----------
+   A pesquisa anterior dependia só do Nominatim: quando o pedido à rede
+   falhava ou era bloqueado, TODAS as moradas devolviam "Não encontrámos
+   essa morada" — incluindo moradas lisboetas válidas. Agora as zonas e
+   ruas conhecidas de Lisboa resolvem localmente, de imediato; a pesquisa
+   online continua para as restantes moradas e, se também falhar, entra o
+   recurso por código-postal / cidade antes de desistir. As coordenadas
+   são dos locais reais (OpenStreetMap) e o resultado continua a ser a
+   estimativa que o site já anunciava, confirmada no WhatsApp. */
+function normalizeAddr(s){
+  return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\s-]/g," ").replace(/\s+/g," ").trim();
+}
+var KNOWN_PLACES=[
+  {k:["travessa do castro"], lat:38.70567, lon:-9.16931},
+  {k:["praca do comercio","terreiro do paco"], lat:38.70772, lon:-9.13652},
+  {k:["rua augusta"], lat:38.71014, lon:-9.13740},
+  {k:["praca dom pedro iv","rossio"], lat:38.71386, lon:-9.13942},
+  {k:["praca da figueira"], lat:38.71357, lon:-9.13771},
+  {k:["rua garrett"], lat:38.71055, lon:-9.14224},
+  {k:["avenida da liberdade"], lat:38.71887, lon:-9.14498},
+  {k:["marques de pombal"], lat:38.72524, lon:-9.14972},
+  {k:["praca luis de camoes"], lat:38.71040, lon:-9.14336},
+  {k:["largo do chiado","chiado"], lat:38.71030, lon:-9.14250},
+  {k:["bairro alto"], lat:38.71310, lon:-9.14740},
+  {k:["cais do sodre"], lat:38.70590, lon:-9.14430},
+  {k:["martim moniz"], lat:38.71663, lon:-9.13672},
+  {k:["avenida almirante reis"], lat:38.72390, lon:-9.13450},
+  {k:["alameda dom afonso henriques"], lat:38.72560, lon:-9.13020},
+  {k:["santa apolonia"], lat:38.71385, lon:-9.12230},
+  {k:["praca de espanha"], lat:38.73730, lon:-9.15790},
+  {k:["campo pequeno"], lat:38.74240, lon:-9.14650},
+  {k:["campo grande"], lat:38.75100, lon:-9.15400},
+  {k:["avenida de roma"], lat:38.74730, lon:-9.14420},
+  {k:["alvalade"], lat:38.74970, lon:-9.14780},
+  {k:["lumiar"], lat:38.77320, lon:-9.15930},
+  {k:["benfica"], lat:38.75190, lon:-9.20020},
+  {k:["carnide"], lat:38.76070, lon:-9.19240},
+  {k:["campo de ourique"], lat:38.71570, lon:-9.16730},
+  {k:["praca da estrela","estrela"], lat:38.71340, lon:-9.15930},
+  {k:["santos"], lat:38.70680, lon:-9.15560},
+  {k:["alcantara"], lat:38.70540, lon:-9.17790},
+  {k:["ajuda"], lat:38.70740, lon:-9.19760},
+  {k:["belem"], lat:38.69740, lon:-9.20610},
+  {k:["restelo"], lat:38.70180, lon:-9.21320},
+  {k:["graca"], lat:38.71690, lon:-9.13040},
+  {k:["alfama"], lat:38.71120, lon:-9.12620},
+  {k:["mouraria"], lat:38.71600, lon:-9.13500},
+  {k:["intendente"], lat:38.72230, lon:-9.13530},
+  {k:["arroios"], lat:38.72600, lon:-9.13500},
+  {k:["penha de franca"], lat:38.72930, lon:-9.12930},
+  {k:["parque das nacoes"], lat:38.76790, lon:-9.09910},
+  {k:["gare do oriente","oriente"], lat:38.76770, lon:-9.09930},
+  {k:["aeroporto de lisboa","aeroporto humberto delgado"], lat:38.77420, lon:-9.13420},
+  {k:["olivais"], lat:38.76300, lon:-9.11300},
+  {k:["campolide"], lat:38.72300, lon:-9.16600},
+  {k:["sete rios"], lat:38.74000, lon:-9.17100},
+  {k:["baixa"], lat:38.71130, lon:-9.13790}
+];
+function resolveKnown(norm){
+  var best=null, bestLen=0;
+  KNOWN_PLACES.forEach(function(p){
+    p.k.forEach(function(kw){
+      if(kw.length>bestLen && norm.indexOf(kw)>=0){ best=p; bestLen=kw.length; }
+    });
+  });
+  return best;
+}
+var POSTAL_CENTROIDS={
+  "1100":{lat:38.711,lon:-9.137},"1150":{lat:38.715,lon:-9.137},"1169":{lat:38.714,lon:-9.130},
+  "1200":{lat:38.713,lon:-9.146},"1249":{lat:38.716,lon:-9.150},"1250":{lat:38.720,lon:-9.160},
+  "1269":{lat:38.714,lon:-9.145},"1300":{lat:38.706,lon:-9.176},"1350":{lat:38.706,lon:-9.169},
+  "1400":{lat:38.700,lon:-9.204},"1495":{lat:38.699,lon:-9.228},"1500":{lat:38.750,lon:-9.197},
+  "1600":{lat:38.762,lon:-9.176},"1700":{lat:38.756,lon:-9.148},"1750":{lat:38.751,lon:-9.149},
+  "1800":{lat:38.762,lon:-9.112},"1900":{lat:38.728,lon:-9.122},"1990":{lat:38.768,lon:-9.098},
+  "1998":{lat:38.785,lon:-9.094}
+};
+var POSTAL_RANGES=[
+  {from:1000,to:1099,lat:38.716,lon:-9.140},{from:1100,to:1199,lat:38.713,lon:-9.138},
+  {from:1200,to:1299,lat:38.714,lon:-9.148},{from:1300,to:1399,lat:38.706,lon:-9.172},
+  {from:1400,to:1499,lat:38.700,lon:-9.202},{from:1500,to:1599,lat:38.750,lon:-9.195},
+  {from:1600,to:1699,lat:38.762,lon:-9.175},{from:1700,to:1799,lat:38.752,lon:-9.148},
+  {from:1800,to:1899,lat:38.762,lon:-9.112},{from:1900,to:1999,lat:38.735,lon:-9.118}
+];
+var CITY_CENTROIDS=[
+  {k:["cascais"], lat:38.697, lon:-9.421},{k:["estoril"], lat:38.706, lon:-9.398},
+  {k:["oeiras"], lat:38.697, lon:-9.318},{k:["sintra"], lat:38.802, lon:-9.388},
+  {k:["amadora"], lat:38.753, lon:-9.240},{k:["loures"], lat:38.831, lon:-9.168},
+  {k:["odivelas"], lat:38.793, lon:-9.183},{k:["almada"], lat:38.679, lon:-9.156}
+];
+function resolveFallback(query, norm){
+  var m=query.match(/(\d{4})\s*-\s*(\d{3})/)||query.match(/\b(\d{4})\b/);
+  if(m){
+    var code=m[1];
+    if(POSTAL_CENTROIDS[code]) return POSTAL_CENTROIDS[code];
+    var n=parseInt(code,10);
+    for(var i=0;i<POSTAL_RANGES.length;i++){ if(n>=POSTAL_RANGES[i].from && n<=POSTAL_RANGES[i].to) return POSTAL_RANGES[i]; }
+  }
+  for(var j=0;j<CITY_CENTROIDS.length;j++){ if(norm.indexOf(CITY_CENTROIDS[j].k[0])>=0) return CITY_CENTROIDS[j]; }
+  if(norm.indexOf("lisboa")>=0 || norm.indexOf("lisbon")>=0) return {lat:38.7169, lon:-9.1399};
+  return null;
+}
+function fetchJsonTimeout(url, ms){
+  if("AbortController" in window){
+    var ctrl=new AbortController();
+    var t=setTimeout(function(){ try{ctrl.abort();}catch(e){} }, ms);
+    return fetch(url, {signal:ctrl.signal}).then(function(r){ clearTimeout(t); return r.json(); })
+      .catch(function(e){ clearTimeout(t); throw e; });
+  }
+  return fetch(url).then(function(r){ return r.json(); });
+}
 function lookupAddress(query){
+  var norm=normalizeAddr(query);
+  var known=resolveKnown(norm);
+  if(known){ finishCalcBtn(); setDelivery(query, known.lat, known.lon); return; }
   var tries=[];
-  if(!/portugal/i.test(query)) tries.push(query+", Portugal");
-  tries.push(query);
+  function addTry(q){ q=(q||"").replace(/\s+,/g,",").replace(/,+/g,",").trim(); if(q && tries.indexOf(q)<0) tries.push(q); }
+  addTry(query);
+  if(!/portugal/i.test(query)) addTry(query+", Portugal");
+  addTry(query.replace(/\d{4}\s*-\s*\d{3}/g,"")+", Lisboa, Portugal");
+  addTry(query.split(",")[0]+" , Lisboa, Portugal");
   var i=0;
+  function fallback(){
+    var fb=resolveFallback(query, norm);
+    if(fb){ finishCalcBtn(); setDelivery(query, fb.lat, fb.lon); }
+    else geocodeFailure();
+  }
+  function tryPhoton(){
+    fetchJsonTimeout("https://photon.komoot.io/api/?limit=1&lat="+ORIGIN.lat+"&lon="+ORIGIN.lon+"&q="+encodeURIComponent(query), 4500)
+      .then(function(data){
+        var f=data && data.features && data.features[0];
+        if(f && f.geometry && f.geometry.coordinates){
+          finishCalcBtn();
+          setDelivery(query, parseFloat(f.geometry.coordinates[1]), parseFloat(f.geometry.coordinates[0]));
+        } else fallback();
+      })
+      .catch(function(){ fallback(); });
+  }
   function next(){
-    if(i>=tries.length){ geocodeFailure(); return; }
+    if(i>=tries.length){ tryPhoton(); return; }
     var q=tries[i++];
-    fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&addressdetails=1&q="+encodeURIComponent(q))
-      .then(function(r){ return r.json(); })
+    fetchJsonTimeout("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=pt&addressdetails=1&q="+encodeURIComponent(q), 4500)
       .then(function(data){
         if(data && data.length){
           var hit=data[0];
-          var label=hit.display_name||query;
-          calcBtn.disabled=false; calcBtn.textContent="Calcular entrega";
-          setDelivery(label, parseFloat(hit.lat), parseFloat(hit.lon));
+          finishCalcBtn();
+          setDelivery(hit.display_name||query, parseFloat(hit.lat), parseFloat(hit.lon));
         } else next();
       })
       .catch(function(){ next(); });
